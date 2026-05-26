@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookmark Keeper</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inconsolata:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Fireworks Canvas -->
+  <canvas id="fireworks"></canvas>
+
+  <!-- Notebook Background -->
+  <div class="notebook">
+    <div class="notebook-rings">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="notebook-content">
+      <header>
+        <div class="header-icon">📌</div>
+        <h1>Bookmark Keeper</h1>
+        <p class="subtitle">Your personal link collection</p>
+      </header>
+
+      <!-- Form -->
+      <section class="form-section">
+        <div class="field-group">
+          <label for="category">Category</label>
+          <div class="select-wrapper">
+            <select id="category">
+              <option value="work">💼 Work</option>
+              <option value="home">🏠 Home</option>
+              <option value="freestyle">🎨 Freestyle</option>
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="url">URL</label>
+          <input type="url" id="url" placeholder="https://example.com" autocomplete="off" />
+          <span class="url-error" id="url-error">Please enter a valid URL (must start with http:// or https://)</span>
+        </div>
+
+        <div class="field-group">
+          <label for="title">Title</label>
+          <input type="text" id="title" placeholder="Name this bookmark..." autocomplete="off" />
+        </div>
+
+        <button class="save-btn" id="save-btn" onclick="saveBookmark()">
+          <span class="btn-icon">✦</span> Save Bookmark
+        </button>
+      </section>
+
+      <!-- Divider -->
+      <div class="divider">
+        <span>— saved bookmarks —</span>
+      </div>
+
+      <!-- Bookmark List -->
+      <section class="bookmarks-section" id="bookmarks-list">
+        <!-- Dynamically populated -->
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

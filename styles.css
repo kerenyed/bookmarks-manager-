@@ -1,0 +1,468 @@
+/* ===== CSS Variables ===== */
+:root {
+  --bg: #0d0d12;
+  --notebook-bg: #12121a;
+  --notebook-border: #2a2a3a;
+  --paper-lines: rgba(255,255,255,0.04);
+  --ring-color: #c0a060;
+  --gold: #d4a843;
+  --gold-light: #f0c060;
+  --gold-dark: #9a7520;
+  --text-primary: #e8e0d0;
+  --text-secondary: #9090a8;
+  --text-muted: #555568;
+  --input-bg: #1a1a26;
+  --input-border: #2e2e42;
+  --input-focus: #d4a843;
+  --error: #e06060;
+  --work-color: #60a0e0;
+  --home-color: #60c080;
+  --freestyle-color: #c060d0;
+  --card-bg: #16161f;
+  --card-border: #252535;
+  --shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  font-family: 'Inconsolata', monospace;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px 80px;
+  overflow-x: hidden;
+}
+
+/* ===== Fireworks Canvas ===== */
+#fireworks {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== Notebook ===== */
+.notebook {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 680px;
+  background: var(--notebook-bg);
+  border-radius: 4px 16px 16px 4px;
+  border: 1px solid var(--notebook-border);
+  box-shadow: var(--shadow), inset 0 0 80px rgba(0,0,0,0.3), -6px 0 0 #0a0a10, -12px 0 0 #070710;
+  overflow: hidden;
+  /* Lined paper effect */
+  background-image:
+    repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      var(--paper-lines) 31px,
+      var(--paper-lines) 32px
+    );
+  background-size: 100% 32px;
+  background-position: 0 64px;
+}
+
+/* ===== Rings ===== */
+.notebook-rings {
+  position: absolute;
+  left: -14px;
+  top: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 24px 0;
+  z-index: 10;
+}
+
+.notebook-rings span {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--ring-color);
+  background: var(--bg);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.6), 0 0 8px rgba(192,160,96,0.2);
+}
+
+/* ===== Content ===== */
+.notebook-content {
+  padding: 40px 48px 48px 64px;
+}
+
+/* ===== Header ===== */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--notebook-border);
+}
+
+.header-icon {
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 12px rgba(212,168,67,0.5));
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 30px rgba(212,168,67,0.3);
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ===== Form ===== */
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+label {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+input[type="url"],
+input[type="text"] {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-family: 'Inconsolata', monospace;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+input[type="url"]:focus,
+input[type="text"]:focus {
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px rgba(212,168,67,0.12);
+}
+
+input.invalid {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(224,96,96,0.12);
+}
+
+/* ===== Select ===== */
+.select-wrapper {
+  position: relative;
+}
+
+select {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 12px 40px 12px 16px;
+  font-family: 'Inconsolata', monospace;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+select:focus {
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px rgba(212,168,67,0.12);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  pointer-events: none;
+  font-size: 1rem;
+}
+
+/* ===== URL Error ===== */
+.url-error {
+  font-size: 0.78rem;
+  color: var(--error);
+  display: none;
+}
+
+.url-error.visible { display: block; }
+
+/* ===== Save Button ===== */
+.save-btn {
+  align-self: flex-start;
+  margin-top: 8px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold-dark) 100%);
+  color: #1a1200;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 32px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+  box-shadow: 0 4px 16px rgba(212,168,67,0.35), 0 1px 0 rgba(255,255,255,0.15) inset;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212,168,67,0.5);
+  filter: brightness(1.08);
+}
+
+.save-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(212,168,67,0.3);
+}
+
+.btn-icon { font-size: 0.85rem; }
+
+/* ===== Divider ===== */
+.divider {
+  text-align: center;
+  margin: 40px 0 32px;
+  position: relative;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 1px;
+  background: var(--notebook-border);
+}
+
+.divider span {
+  position: relative;
+  background: var(--notebook-bg);
+  padding: 0 12px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+}
+
+/* ===== Bookmarks Section ===== */
+.bookmarks-section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Category Group */
+.category-group {}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.category-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.category-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.category-count {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.05);
+  border-radius: 100px;
+  padding: 2px 8px;
+  letter-spacing: 0.05em;
+}
+
+/* Bookmark Card */
+.bookmark-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  animation: cardIn 0.3s ease both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.bookmark-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(212,168,67,0.25);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+
+.bookmark-favicon {
+  width: 32px; height: 32px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.bookmark-favicon img {
+  width: 20px; height: 20px;
+  object-fit: contain;
+}
+
+.bookmark-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.bookmark-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bookmark-url {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.bookmark-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-open, .btn-delete {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-family: 'Inconsolata', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.05em;
+}
+
+.btn-open {
+  color: var(--gold);
+  border-color: rgba(212,168,67,0.25);
+}
+
+.btn-open:hover {
+  background: rgba(212,168,67,0.12);
+  border-color: var(--gold);
+}
+
+.btn-delete {
+  color: var(--text-muted);
+  border-color: rgba(255,255,255,0.06);
+}
+
+.btn-delete:hover {
+  color: var(--error);
+  border-color: rgba(224,96,96,0.3);
+  background: rgba(224,96,96,0.08);
+}
+
+/* Category Colors */
+.work .category-dot   { background: var(--work-color); box-shadow: 0 0 8px var(--work-color); }
+.home .category-dot   { background: var(--home-color); box-shadow: 0 0 8px var(--home-color); }
+.freestyle .category-dot { background: var(--freestyle-color); box-shadow: 0 0 8px var(--freestyle-color); }
+
+.work .category-label   { color: var(--work-color); }
+.home .category-label   { color: var(--home-color); }
+.freestyle .category-label { color: var(--freestyle-color); }
+
+.work .bookmark-card     { border-left: 3px solid rgba(96,160,224,0.4); }
+.home .bookmark-card     { border-left: 3px solid rgba(96,192,128,0.4); }
+.freestyle .bookmark-card { border-left: 3px solid rgba(192,96,208,0.4); }
+
+/* ===== Empty State ===== */
+.empty-state {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.empty-state .empty-icon { font-size: 2rem; margin-bottom: 10px; opacity: 0.4; }
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: #1a1200;
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-family: 'Inconsolata', monospace;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  z-index: 100;
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.35s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
