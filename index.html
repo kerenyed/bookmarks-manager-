@@ -44,7 +44,7 @@
         <div class="field-group">
           <label for="url">URL</label>
           <input type="url" id="url" placeholder="https://example.com" autocomplete="off" />
-          <span class="url-error" id="url-error">Please enter a valid URL (must start with http:// or https://)</span>
+          <span class="url-error" id="url-error">Please enter a valid URL (e.g. google.com or https://google.com)</span>
         </div>
 
         <div class="field-group">
@@ -73,6 +73,42 @@
       <section class="bookmarks-section" id="bookmarks-list">
         <!-- Dynamically populated -->
       </section>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="edit-modal" onclick="handleOverlayClick(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">✏️ Edit Bookmark</span>
+        <button class="modal-close" onclick="closeEditModal()">✕</button>
+      </div>
+      <div class="modal-fields">
+        <div class="field-group">
+          <label for="edit-category">Category</label>
+          <div class="select-wrapper">
+            <select id="edit-category">
+              <option value="work">💼 Work</option>
+              <option value="home">🏠 Home</option>
+              <option value="freestyle">🎨 Freestyle</option>
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="edit-url">URL</label>
+          <input type="url" id="edit-url" placeholder="https://example.com" autocomplete="off" />
+          <span class="modal-url-error" id="edit-url-error">Please enter a valid URL (e.g. google.com or https://google.com)</span>
+        </div>
+        <div class="field-group">
+          <label for="edit-title">Title</label>
+          <input type="text" id="edit-title" placeholder="Bookmark name..." autocomplete="off" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+        <button class="btn-update" onclick="applyEdit()">✦ Update</button>
+      </div>
     </div>
   </div>
 

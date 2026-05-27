@@ -19,6 +19,15 @@ let bookmarks = loadBookmarks();
 let searchQuery = '';
 
 // ── Validation ────────────────────────────
+function normalizeURL(str) {
+  if (!str) return str;
+  // Auto-prepend https:// if protocol is missing
+  if (!str.match(/^https?:\/\//i)) {
+    return 'https://' + str;
+  }
+  return str;
+}
+
 function isValidURL(str) {
   try {
     const url = new URL(str);
@@ -33,7 +42,8 @@ function saveBookmark() {
   const titleInput = document.getElementById('title');
   const urlError = document.getElementById('url-error');
 
-  const url = urlInput.value.trim();
+  const rawUrl = urlInput.value.trim();
+  const url = normalizeURL(rawUrl);
   const title = titleInput.value.trim();
 
   // Reset errors
@@ -41,12 +51,15 @@ function saveBookmark() {
   urlError.classList.remove('visible');
 
   // Validate URL
-  if (!isValidURL(url)) {
+  if (!rawUrl || !isValidURL(url)) {
     urlInput.classList.add('invalid');
     urlError.classList.add('visible');
     urlInput.focus();
     return;
   }
+
+  // Update input to show normalized URL
+  urlInput.value = url;
 
   // Validate title
   if (!title) {
@@ -183,6 +196,7 @@ function renderBookmarks() {
         </div>
         <div class="bookmark-actions">
           <button class="btn-open" onclick="openBookmark('${escapeAttr(b.url)}')">↗ Open</button>
+          <button class="btn-edit" onclick="openEditModal('${b.id}')">✏ Edit</button>
           <button class="btn-delete" onclick="deleteBookmark('${b.id}')">✕</button>
         </div>
       `;
@@ -209,6 +223,73 @@ function deleteBookmark(id) {
       renderBookmarks();
     }, 200);
   }
+}
+
+// ── Edit Modal ────────────────────────────
+let editingId = null;
+
+function openEditModal(id) {
+  const b = bookmarks.find(b => b.id === id);
+  if (!b) return;
+  editingId = id;
+
+  document.getElementById('edit-category').value = b.category;
+  document.getElementById('edit-url').value = b.url;
+  document.getElementById('edit-title').value = b.title;
+  document.getElementById('edit-url-error').classList.remove('visible');
+  document.getElementById('edit-url').classList.remove('invalid');
+
+  document.getElementById('edit-modal').classList.add('open');
+  setTimeout(() => document.getElementById('edit-title').focus(), 80);
+}
+
+function closeEditModal() {
+  document.getElementById('edit-modal').classList.remove('open');
+  editingId = null;
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('edit-modal')) closeEditModal();
+}
+
+function applyEdit() {
+  if (!editingId) return;
+
+  const category = document.getElementById('edit-category').value;
+  const rawUrl   = document.getElementById('edit-url').value.trim();
+  const urlVal   = normalizeURL(rawUrl);
+  const titleVal = document.getElementById('edit-title').value.trim();
+  const urlInput = document.getElementById('edit-url');
+  const urlError = document.getElementById('edit-url-error');
+
+  urlInput.classList.remove('invalid');
+  urlError.classList.remove('visible');
+
+  if (!rawUrl || !isValidURL(urlVal)) {
+    urlInput.classList.add('invalid');
+    urlError.classList.add('visible');
+    urlInput.focus();
+    return;
+  }
+
+  // Show normalized URL back in field
+  urlInput.value = urlVal;
+
+  if (!titleVal) {
+    const ti = document.getElementById('edit-title');
+    ti.style.borderColor = 'var(--error)';
+    setTimeout(() => ti.style.borderColor = '', 1200);
+    ti.focus();
+    return;
+  }
+
+  bookmarks = bookmarks.map(b =>
+    b.id === editingId ? { ...b, category, url: urlVal, title: titleVal } : b
+  );
+  saveBookmarks(bookmarks);
+  closeEditModal();
+  renderBookmarks();
+  showToast('Bookmark updated ✦');
 }
 
 function escapeHTML(str) {
@@ -315,9 +396,10 @@ function animLoop() {
   }
 }
 
-// ── Keyboard Shortcut ─────────────────────
+// ── Keyboard Shortcuts ────────────────────
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') saveBookmark();
+  if (e.key === 'Escape') closeEditModal();
 });
 
 // ── URL Input: clear error on change ──────
