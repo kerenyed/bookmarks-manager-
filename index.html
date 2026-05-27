@@ -62,6 +62,13 @@
         <span>— saved bookmarks —</span>
       </div>
 
+      <!-- Search Bar -->
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search" placeholder="Search by title..." autocomplete="off" oninput="filterBookmarks()" />
+        <button class="search-clear" id="search-clear" onclick="clearSearch()" title="Clear search">✕</button>
+      </div>
+
       <!-- Bookmark List -->
       <section class="bookmarks-section" id="bookmarks-list">
         <!-- Dynamically populated -->

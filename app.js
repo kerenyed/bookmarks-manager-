@@ -16,6 +16,7 @@ function saveBookmarks(list) {
 }
 
 let bookmarks = loadBookmarks();
+let searchQuery = '';
 
 // ── Validation ────────────────────────────
 function isValidURL(str) {
@@ -76,6 +77,31 @@ function saveBookmark() {
   launchFireworks();
 }
 
+// ── Search ────────────────────────────────
+function filterBookmarks() {
+  const input = document.getElementById('search');
+  const clearBtn = document.getElementById('search-clear');
+  searchQuery = input.value.trim().toLowerCase();
+  clearBtn.classList.toggle('visible', searchQuery.length > 0);
+  renderBookmarks();
+}
+
+function clearSearch() {
+  const input = document.getElementById('search');
+  input.value = '';
+  searchQuery = '';
+  document.getElementById('search-clear').classList.remove('visible');
+  input.focus();
+  renderBookmarks();
+}
+
+function highlightMatch(text, query) {
+  if (!query) return escapeHTML(text);
+  const escaped = escapeHTML(text);
+  const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return escaped.replace(new RegExp(`(${escapedQuery})`, 'gi'), '<span class="highlight">$1</span>');
+}
+
 // ── Render Bookmarks ──────────────────────
 const CATEGORIES = [
   { key: 'work',      label: 'Work',      icon: '💼' },
@@ -93,19 +119,30 @@ function getFaviconURL(url) {
 function renderBookmarks() {
   const container = document.getElementById('bookmarks-list');
 
+  const filtered = searchQuery
+    ? bookmarks.filter(b => b.title.toLowerCase().includes(searchQuery))
+    : bookmarks;
+
   const grouped = {};
   CATEGORIES.forEach(c => { grouped[c.key] = []; });
-  bookmarks.forEach(b => {
+  filtered.forEach(b => {
     if (grouped[b.category] !== undefined) grouped[b.category].push(b);
   });
 
-  const hasAny = bookmarks.length > 0;
-
-  if (!hasAny) {
+  if (bookmarks.length === 0) {
     container.innerHTML = `
       <div class="empty-state">
         <div class="empty-icon">📭</div>
         <div>No bookmarks yet — save your first one above</div>
+      </div>`;
+    return;
+  }
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="no-results">
+        <div class="no-results-icon">🔍</div>
+        <div>No bookmarks match "<strong>${escapeHTML(searchQuery)}</strong>"</div>
       </div>`;
     return;
   }
@@ -141,7 +178,7 @@ function renderBookmarks() {
       card.innerHTML = `
         <div class="bookmark-favicon">${faviconHTML}</div>
         <div class="bookmark-info">
-          <div class="bookmark-title">${escapeHTML(b.title)}</div>
+          <div class="bookmark-title">${highlightMatch(b.title, searchQuery)}</div>
           <div class="bookmark-url">${escapeHTML(b.url)}</div>
         </div>
         <div class="bookmark-actions">
